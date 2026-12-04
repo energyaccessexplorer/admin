@@ -49,10 +49,18 @@ jobs:
       - name: Deploy
         uses: burnett01/rsync-deployments@7.1.0
         with:
-          switches:    --recursive --verbose
+          switches:    -a --delete --itemize-changes
           path:        dist/
           remote_path: ${{ secrets.PR_DEPLOY_PATH }}/admin/
           remote_host: ${{ secrets.PR_DEPLOY_HOST }}
           remote_port: ${{ secrets.PR_DEPLOY_PORT }}
           remote_user: ${{ secrets.PR_DEPLOY_USER }}
           remote_key:  ${{ secrets.PR_DEPLOY_KEY }}
+
+      - name: Verify the served build matches staging
+        run: |
+          curl -fsS "https://test.energyaccessexplorer.org/admin/index.html?verify=$GITHUB_SHA" -o /tmp/served
+          cmp dist/index.html /tmp/served || {
+            echo "::error::staging is not served: admin/index.html differs from the build"
+            exit 1
+          }
