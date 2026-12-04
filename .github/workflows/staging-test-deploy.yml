@@ -1,12 +1,17 @@
-name: TRUNK TEST DEPLOY
+# The test server's admin build, at /admin: staging is what test serves. A
+# ticket deploy writes its own directory beside it.
+name: STAGING TEST DEPLOY
 
 on:
   push:
-    branches: [ trunk ]
+    branches: [ staging ]
 
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
+
+    # The Supabase project this branch builds against.
+    environment: staging
 
     steps:
       - uses: actions/checkout@v4
@@ -39,14 +44,14 @@ jobs:
           username: ${{ secrets.PR_DEPLOY_USER }}
           port:     ${{ secrets.PR_DEPLOY_PORT }}
           key:      ${{ secrets.PR_DEPLOY_KEY }}
-          script:   mkdir -p ${{ secrets.PR_DEPLOY_PATH }}/trunk/admin
+          script:   mkdir -p ${{ secrets.PR_DEPLOY_PATH }}/main/admin
 
       - name: Deploy
         uses: burnett01/rsync-deployments@7.1.0
         with:
           switches:    --recursive --verbose
           path:        dist/
-          remote_path: ${{ secrets.PR_DEPLOY_PATH }}/trunk/admin/
+          remote_path: ${{ secrets.PR_DEPLOY_PATH }}/main/admin/
           remote_host: ${{ secrets.PR_DEPLOY_HOST }}
           remote_port: ${{ secrets.PR_DEPLOY_PORT }}
           remote_user: ${{ secrets.PR_DEPLOY_USER }}

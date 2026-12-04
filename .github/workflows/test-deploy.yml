@@ -2,7 +2,7 @@ name: TEST DEPLOY
 
 on:
   push:
-    branches: [ '**', '!trunk', '!production' ]
+    branches: [ '**', '!trunk', '!production', '!staging' ]
 
 jobs:
   build-deploy:
