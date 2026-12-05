@@ -29,8 +29,8 @@ jobs:
           AUTH_WORLD = "${{ vars.AUTH_WORLD }}"
           DT_PRODUCTION = "${{ vars.DT_PRODUCTION }}"
           DT_UPLOAD = "${{ vars.DT_UPLOAD }}"
-          PAVER_ENDPOINT = "${{ vars.PAVER_ENDPOINT }}"
-          DEPARTER_ENDPOINT = "${{ vars.DEPARTER_ENDPOINT }}"
+          PAVER_ENDPOINT = "https://paver.energyaccessexplorer.org/staging/paver"
+          DEPARTER_ENDPOINT = "https://paver.energyaccessexplorer.org/staging/departer"
           BUCKET_ENDPOINT = "${{ vars.BUCKET_ENDPOINT }}"
           EOF
 
@@ -64,3 +64,6 @@ jobs:
             echo "::error::staging is not served: admin/index.html differs from the build"
             exit 1
           }
+
+          test -n "$(curl -fsS https://paver.energyaccessexplorer.org/staging/paver/commit)"
+          test -n "$(curl -fsS https://paver.energyaccessexplorer.org/staging/departer/commit)"
