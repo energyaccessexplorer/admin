@@ -34,6 +34,7 @@ build: deps
 		| jq '.status = ${STATUS_ENDPOINT}' \
 		| jq '.upload_bucket = ${UPLOAD_BUCKET}' \
 		| jq '.upload_prefix = ${UPLOAD_PREFIX}' \
+		| jq '.email_reset = ${EMAIL_RESET}' \
 		> tmpconfig
 
 	@cat tmpconfig | jq

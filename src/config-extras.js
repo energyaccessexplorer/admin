@@ -7,7 +7,7 @@ Object.assign(config, {
 	// Uploads to a bucket outside Supabase, where the legacy uploads are.
 	"upload_directory":    "EnergyAccess/uploads",
 	"landing":             config.base + "/?model=geographies",
-	"email_reset":         "https://www.energyaccessexplorer.org/password-reset/",
+	"email_reset":         config.email_reset || "https://www.energyaccessexplorer.org/password-reset/",
 
 	"paver_endpoint":      config.paver_endpoint || `${location.origin}/paver`,
 	"departer_endpoint":   config.departer_endpoint || `${location.origin}/departer`,

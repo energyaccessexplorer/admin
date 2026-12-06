@@ -19,16 +19,26 @@ jobs:
       - name: Install build dependencies
         run: sudo apt-get install -y bmake curl jq rsync
 
+      - name: Check the staging environment
+        run: |
+          test -n "${{ vars.SUPABASE_URL }}" && test -n "${{ vars.SUPABASE_ANON_KEY }}" || {
+            echo "::error::the staging environment needs SUPABASE_URL and SUPABASE_ANON_KEY"
+            exit 1
+          }
+
       - name: Build test.mk from secrets
         run: |
           cat > test.mk <<EOF
           DT_BASE = "/admin"
           DT_LOGO = "/admin/lib/images/eae-logo.svg"
-          DT_API = "${{ vars.DT_API }}"
-          AUTH_SERVER = "${{ vars.AUTH_SERVER }}"
-          AUTH_WORLD = "${{ vars.AUTH_WORLD }}"
-          DT_PRODUCTION = "${{ vars.DT_PRODUCTION }}"
-          DT_UPLOAD = "${{ vars.DT_UPLOAD }}"
+          DT_API = "${{ vars.SUPABASE_URL }}/rest/v1"
+          SUPABASE_URL = "${{ vars.SUPABASE_URL }}"
+          SUPABASE_ANON_KEY = "${{ vars.SUPABASE_ANON_KEY }}"
+          UPLOAD_BUCKET = "paver-outputs"
+          UPLOAD_PREFIX = "EnergyAccess/uploads"
+          DT_PRODUCTION = "https://test.energyaccessexplorer.org/tool"
+          DT_UPLOAD = "s3"
+          EMAIL_RESET = "https://test.energyaccessexplorer.org/password-reset/"
           PAVER_ENDPOINT = "https://paver.energyaccessexplorer.org/staging/paver"
           DEPARTER_ENDPOINT = "https://paver.energyaccessexplorer.org/staging/departer"
           BUCKET_ENDPOINT = "${{ vars.BUCKET_ENDPOINT }}"

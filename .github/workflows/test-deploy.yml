@@ -44,28 +44,6 @@ jobs:
           git merge --no-edit "origin/$BASE"
           test "$(git rev-list --count HEAD..origin/$BASE)" = "0"
 
-      - name: Pick paver endpoint (ticket-specific if deployed, else default)
-        if: steps.ticket.outputs.matched == 'true'
-        id: paver
-        run: |
-          TICKET_URL="https://paver.energyaccessexplorer.org/${{ steps.ticket.outputs.id }}/paver"
-          if curl --fail --silent --show-error --max-time 30 -X OPTIONS --output /dev/null "$TICKET_URL/check"; then
-            echo "endpoint=$TICKET_URL" >> "$GITHUB_OUTPUT"
-          else
-            echo "endpoint=${{ vars.PAVER_ENDPOINT }}" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Pick departer endpoint (ticket-specific if deployed, else default)
-        if: steps.ticket.outputs.matched == 'true'
-        id: departer
-        run: |
-          TICKET_URL="https://paver.energyaccessexplorer.org/${{ steps.ticket.outputs.id }}/departer"
-          if curl --fail --silent --show-error --max-time 30 -X OPTIONS --output /dev/null "$TICKET_URL/commit"; then
-            echo "endpoint=$TICKET_URL" >> "$GITHUB_OUTPUT"
-          else
-            echo "endpoint=${{ vars.DEPARTER_ENDPOINT }}" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Check the staging environment
         if: steps.ticket.outputs.matched == 'true'
         run: |
@@ -87,10 +65,11 @@ jobs:
           UPLOAD_PREFIX = "EnergyAccess/uploads"
           AUTH_SERVER = "${{ vars.AUTH_SERVER }}"
           AUTH_WORLD = "${{ vars.AUTH_WORLD }}"
-          DT_PRODUCTION = "${{ vars.DT_PRODUCTION }}"
+          DT_PRODUCTION = "https://test.energyaccessexplorer.org/${{ steps.ticket.outputs.id }}/tool"
           DT_UPLOAD = "s3"
-          PAVER_ENDPOINT = "${{ steps.paver.outputs.endpoint }}"
-          DEPARTER_ENDPOINT = "${{ steps.departer.outputs.endpoint }}"
+          EMAIL_RESET = "https://test.energyaccessexplorer.org/${{ steps.ticket.outputs.id }}/password-reset/"
+          PAVER_ENDPOINT = "https://paver.energyaccessexplorer.org/${{ steps.ticket.outputs.id }}/paver"
+          DEPARTER_ENDPOINT = "https://paver.energyaccessexplorer.org/${{ steps.ticket.outputs.id }}/departer"
           BUCKET_ENDPOINT = "${{ vars.BUCKET_ENDPOINT }}"
           EOF
 

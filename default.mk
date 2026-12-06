@@ -17,3 +17,6 @@ STATUS_ENDPOINT = "http://eae.localhost/status"
 # UPLOAD_BUCKET, and duck-tape.js builds its public URL from the two.
 UPLOAD_BUCKET = "wri-public-data"
 UPLOAD_PREFIX = "EnergyAccess/uploads"
+
+# Password recovery stays in the deployment that asked for it.
+EMAIL_RESET ?= "https://www.energyaccessexplorer.org/password-reset/"
