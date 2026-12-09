@@ -687,6 +687,7 @@ export const collection = {
 			'circles',
 			'geography_id',
 			'content_date:metadata->>content_date',
+			'publication_date:metadata->>publication_date',
 			'created',
 			'created_by',
 			'updated',
