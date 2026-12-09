@@ -3,6 +3,9 @@
 DIR=$PWD
 
 while [ $DIR != / ]; do
-    find "$DIR" -maxdepth 1 "$@" 2>&1
+    # Probing above the project hits directories this process may not read
+    # (e.g. under a sandbox): EPERM on stderr would otherwise land in the
+    # caller's output, and `make VAR != ...` captures it as a filename.
+    find "$DIR" -maxdepth 1 "$@" 2>/dev/null
     DIR=`readlink -f $DIR/..`
 done

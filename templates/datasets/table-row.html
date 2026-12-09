@@ -21,6 +21,12 @@
   </td>
 
   <td>
+    <span title="flagged"
+          class="bi-flag-fill"
+          bind-cond="flagged"></span>
+  </td>
+
+  <td>
     <span title="private"
           class="bi-lock"
           bind-cond="private"></span>
@@ -68,6 +74,10 @@
 
   <td style="text-align: center; font-family: monospace;">
     <span bind="content_date"></span>
+  </td>
+
+  <td style="text-align: center; font-family: monospace;">
+    <span bind="publication_date"></span>
   </td>
 
   <td class="updated">
