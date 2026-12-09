@@ -9,11 +9,13 @@ include ${DEFAULTMK}
 ENVMK != ./bin/upfind -name ${env}.mk
 include ${ENVMK}
 
-# Supabase Auth (login). Both are publishable and rewritten to the local
-# gateway by the dev-server in local builds. They live here rather than in
-# default.mk because CI regenerates default.mk without them.
-SUPABASE_URL ?= "https://fjuzeptiewrqfxunivnu.supabase.co"
-SUPABASE_ANON_KEY ?= "sb_publishable_fyBFmd4Q_XsbecX6_9-h_w_1_EQz0lF"
+# Supabase Auth (login). Both are publishable. CI supplies them from variables;
+# local builds set them in the environment or the env-specific makefile.
+# They live here rather than in default.mk because CI regenerates default.mk.
+SUPABASE_URL ?=
+SUPABASE_ANON_KEY ?=
+SUPABASE_URL := ${SUPABASE_URL:S/"//g}
+SUPABASE_ANON_KEY := ${SUPABASE_ANON_KEY:S/"//g}
 
 envpatchreverse:
 	@echo "TESTING PATCHES development => ${env}"

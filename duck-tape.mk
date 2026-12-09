@@ -5,7 +5,10 @@ DT_BASE ?= "/"
 lint:
 	eslint --format unix --fix ./src
 
-build: deps
+check-supabase:
+	@ test -n "${SUPABASE_URL}" && test -n "${SUPABASE_ANON_KEY}" || { echo "SUPABASE_URL and SUPABASE_ANON_KEY must be set in the environment or CI variables" >&2; exit 1; }
+
+build: check-supabase deps
 	@mkdir -p src images templates views
 
 	@rsync -r src ${DIST}/
@@ -20,10 +23,9 @@ build: deps
 	@cp ./src/lib/fonts/bootstrap-icons.* ${DIST}/lib/fonts/
 
 	@echo '{}' \
-		| jq '.api = ${DT_API}' \
+		| jq --arg supabase_url "${SUPABASE_URL}" --arg supabase_anon_key "${SUPABASE_ANON_KEY}" \
+		'.api = ${DT_API} | .supabase_url = $$supabase_url | .supabase_anon_key = $$supabase_anon_key' \
 		| jq '.logo = ${DT_LOGO}' \
-		| jq '.supabase_url = ${SUPABASE_URL}' \
-		| jq '.supabase_anon_key = ${SUPABASE_ANON_KEY}' \
 		| jq '.production = ${DT_PRODUCTION}' \
 		| jq '.upload = ${DT_UPLOAD}' \
 		| jq '.src = ${DT_SRC}' \

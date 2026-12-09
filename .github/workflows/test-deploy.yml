@@ -9,6 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     # The Supabase project this branch builds against.
     environment: staging
+    env:
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
 
     steps:
       - name: Parse ticket tag from commit message
