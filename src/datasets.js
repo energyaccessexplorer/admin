@@ -361,6 +361,19 @@ export const model = {
 					"hint":     "Online link to original dataset methodology",
 				},
 
+				"contact": {
+					"type":     "text",
+					"nullable": true,
+					"hint":     "Who to ask for this dataset when it cannot be downloaded: name, organisation, and role",
+				},
+
+				"contact_email": {
+					"type":     "string",
+					"pattern":  "^[^\\s@]+@[^\\s@]+$",
+					"nullable": true,
+					"hint":     "Email for data requests. The tool links the contact text to this address",
+				},
+
 				"license": {
 					"type":     "text",
 					"nullable": true,
