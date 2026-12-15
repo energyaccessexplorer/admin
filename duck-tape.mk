@@ -12,6 +12,7 @@ build: deps
 	@rsync -r images ${DIST}/
 	@rsync -r templates ${DIST}/
 	@rsync -r views/ ${DIST}
+	@printf '{"legacy":true}\n' > ${DIST}/legacy.json
 
 	@mkdir -p ${DIST}/lib
 	@mkdir -p ${DIST}/lib/fonts
