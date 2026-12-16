@@ -29,6 +29,14 @@ export const model = {
 			"required": true,
 		},
 
+		"name_long_translations": {
+			"type":     "json",
+			"label":    "Long Name Translations",
+			"nullable": true,
+			"hint":     "Translations of the long name keyed by locale (e.g. fr, zh)",
+			"schema":   null,
+		},
+
 		"name": {
 			"type":     "string",
 			"label":    "Name",
@@ -53,6 +61,14 @@ export const model = {
 			"nullable": true,
 			"label":    "Description",
 			"hint":     "Description of the category and its use",
+		},
+
+		"description_translations": {
+			"type":     "json",
+			"label":    "Description Translations",
+			"nullable": true,
+			"hint":     "Translations of the description keyed by locale (e.g. fr, zh)",
+			"schema":   null,
 		},
 
 		"domain": {
@@ -380,6 +396,15 @@ export const model = {
 						"pattern":  "^[a-z][a-z0-9\\-]+[^\\-]$",
 						"required": true,
 					},
+				},
+
+				"path_translations": {
+					"type":     "json",
+					"label":    "Path Translations",
+					"nullable": true,
+					"default":  [],
+					"hint":     "Translations of each path element, in path order, keyed by locale (e.g. fr, zh)",
+					"schema":   null,
 				},
 			},
 		},

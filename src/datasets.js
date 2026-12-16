@@ -55,6 +55,12 @@ export const model = {
 		'mutant_configuration',
 		'category_overrides',
 		'metadata',
+		'name_long_translations',
+		'description_translations',
+		'cautions_translations',
+		'license_translations',
+		'sources_translations',
+		'suggested_citation_translations',
 		'source_files',
 	],
 
@@ -91,6 +97,14 @@ export const model = {
 			"type":        "string",
 			"label":       "Name Long",
 			"placeholder": "leave blank to inherit from category",
+		},
+
+		"name_long_translations": {
+			"type":     "json",
+			"label":    "Name Long Translations",
+			"nullable": true,
+			"hint":     "Translations of the long name keyed by locale (e.g. fr, zh)",
+			"schema":   null,
 		},
 
 		"flagged": {
@@ -387,6 +401,46 @@ export const model = {
 					"hint":     "Date of the dataset's publication",
 				},
 			},
+		},
+
+		"description_translations": {
+			"type":     "json",
+			"label":    "Description Translations",
+			"nullable": true,
+			"hint":     "Translations of metadata.description keyed by locale (e.g. fr, zh)",
+			"schema":   null,
+		},
+
+		"cautions_translations": {
+			"type":     "json",
+			"label":    "Cautions Translations",
+			"nullable": true,
+			"hint":     "Translations of metadata.cautions keyed by locale (e.g. fr, zh)",
+			"schema":   null,
+		},
+
+		"license_translations": {
+			"type":     "json",
+			"label":    "License Translations",
+			"nullable": true,
+			"hint":     "Translations of metadata.license keyed by locale (e.g. fr, zh)",
+			"schema":   null,
+		},
+
+		"sources_translations": {
+			"type":     "json",
+			"label":    "Sources Translations",
+			"nullable": true,
+			"hint":     "Translations of metadata.sources keyed by locale (e.g. fr, zh)",
+			"schema":   null,
+		},
+
+		"suggested_citation_translations": {
+			"type":     "json",
+			"label":    "Suggested Citation Translations",
+			"nullable": true,
+			"hint":     "Translations of metadata.suggested_citation keyed by locale (e.g. fr, zh)",
+			"schema":   null,
 		},
 
 		"created": {
